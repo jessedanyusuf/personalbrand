@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { m } from "framer-motion";
@@ -504,6 +504,53 @@ function Author() {
 
 /* ───────────────────────── Become a patron ───────────────────────── */
 
+// Patron gifts go straight to Jesse's account by bank transfer
+const bank = { name: "GTBank", number: "0165377864", holder: "Jesse Nenrot Dan-Yusuf" };
+
+/** Bank transfer details, with a button that copies the account number. */
+function BankDetails() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(bank.number);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked: the number is on screen to copy by hand */
+    }
+  };
+  return (
+    <div className="mt-10">
+      <p className="label">Become a patron by bank transfer</p>
+      <dl className="mt-4 border-b border-white/10">
+        <div className="flex items-baseline justify-between gap-4 border-t border-white/10 py-3">
+          <dt className="micro">Bank</dt>
+          <dd className="text-base md:text-lg font-medium tracking-[-0.03em]">{bank.name}</dd>
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-white/10 py-3">
+          <dt className="micro">Account number</dt>
+          <dd className="flex items-center gap-3">
+            <span className="text-base md:text-lg font-medium tracking-[-0.01em] tabular-nums">{bank.number}</span>
+            <button type="button" onClick={copy} className="pill !h-8 !px-3 !text-[12px]" aria-label="Copy the account number">
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4 border-t border-white/10 py-3">
+          <dt className="micro">Account name</dt>
+          <dd className="text-base md:text-lg font-medium tracking-[-0.03em] text-right">{bank.holder}</dd>
+        </div>
+      </dl>
+      <span role="status" className="sr-only">
+        {copied ? "Account number copied" : ""}
+      </span>
+      <a href={mailTo("I've become a Masterpiece patron")} className="arrow-link mt-8 group">
+        Let me know you&apos;ve given <Arrow href="#patron" />
+      </a>
+    </div>
+  );
+}
+
 const naira = (n: number) => `₦${n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(1)}m` : n.toLocaleString("en-NG")}`;
 
 function Patron() {
@@ -550,9 +597,7 @@ function Patron() {
                   transition={{ duration: 1.6, delay: 0.3, ease }}
                 />
               </div>
-              <a href={mailTo("Becoming a Masterpiece patron")} className="pill pill-solid !h-12 !px-6 mt-10 group">
-                Become a patron <Arrow href="#patron" />
-              </a>
+              <BankDetails />
             </Reveal>
           </div>
         </div>
