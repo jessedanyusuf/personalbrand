@@ -6,7 +6,7 @@ import { email, socials } from "@/lib/site";
 const navigate = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Masterpiece", href: "/#masterpiece" },
+  { name: "Masterpiece", href: "/masterpiece" },
   { name: "Serving", href: "/#serving" },
   { name: "Building", href: "/#building" },
   { name: "Work With Me", href: "/work-with-me" },

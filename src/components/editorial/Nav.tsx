@@ -9,7 +9,7 @@ import { email, socials } from "@/lib/site";
 // Plain paths so the same links work from every page; Lenis glides to the #section when already on the homepage
 const navItems = [
   { name: "About", accent: "Me", href: "/about" },
-  { name: "Masterpiece", accent: "", href: "/#masterpiece" },
+  { name: "Masterpiece", accent: "", href: "/masterpiece" },
   { name: "Serving", accent: "", href: "/#serving" },
   { name: "Building", accent: "", href: "/#building" },
   { name: "Work", accent: "With Me", href: "/work-with-me" },

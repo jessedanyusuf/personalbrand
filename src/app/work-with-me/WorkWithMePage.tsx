@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { email } from "@/lib/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { email, links } from "@/lib/site";
 import { EditorialShell } from "@/components/editorial/EditorialShell";
 import { Nav } from "@/components/editorial/Nav";
 import { PageHero } from "@/components/editorial/PageHero";
@@ -24,6 +24,8 @@ interface Offer {
   body: string[];
   bestFor: string;
   cta: string;
+  /** Bookable sessions shown instead of the single button. */
+  bookings?: { label: string; detail: string; href: string }[];
 }
 
 const offers: Offer[] = [
@@ -78,6 +80,10 @@ const offers: Offer[] = [
     ],
     bestFor: "people at a meaningful transition, decision point or season of reinvention.",
     cta: "Apply for 1:1 Coaching",
+    bookings: [
+      { label: "Book a Clarity Session", detail: "60 minutes · ₦150,000", href: links.claritySession },
+      { label: "Book a Personal Intensive", detail: "3 hours · ₦500,000", href: links.personalIntensive },
+    ],
   },
 ];
 
@@ -132,10 +138,29 @@ export function WorkWithMePage() {
                   <p className="text-[15px] md:text-base leading-[1.55] max-w-lg mt-6">
                     <span className="font-semibold">Best for:</span> <span className="text-[color:var(--paper-60)]">{o.bestFor}</span>
                   </p>
-                  <a href={o.href} className="pill pill-solid !h-12 !px-6 mt-8 group">
-                    {o.cta}
-                    <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
-                  </a>
+                  {o.bookings ? (
+                    <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:gap-6">
+                      {o.bookings.map((b, j) => (
+                        <div key={b.href}>
+                          <a
+                            href={b.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`pill ${j === 0 ? "pill-solid" : ""} !h-12 !px-6 group`}
+                          >
+                            {b.label}
+                            <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={1.75} aria-hidden />
+                          </a>
+                          <p className="micro mt-3 pl-1">{b.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <a href={o.href} className="pill pill-solid !h-12 !px-6 mt-8 group">
+                      {o.cta}
+                      <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
+                    </a>
+                  )}
                 </div>
               </article>
             </Reveal>

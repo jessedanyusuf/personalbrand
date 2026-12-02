@@ -6,6 +6,7 @@ export const socials = [
   { label: "TikTok", href: "https://www.tiktok.com/@jessedanyusuf" },
   { label: "X", href: "https://twitter.com/jessedanyusuf" },
   { label: "YouTube", href: "https://www.youtube.com/@jessedanyusuf" },
+  { label: "Facebook", href: "https://facebook.com/jessedanyusuf" },
   { label: "LinkedIn", href: "https://linkedin.com/in/jessedanyusuf" },
   { label: "Email", href: `mailto:${email}` },
 ];
@@ -23,4 +24,9 @@ export const links = {
   oneCity: "https://www.onecityabuja.com",
   fyreworks: "https://www.fyreworks.co",
   campfyre: "https://campfyre.substack.com",
+  // Selar store (selar.com/m/jessedanyusuf): the book preorder and the two 1:1 bookings
+  selarStore: "https://selar.com/m/jessedanyusuf",
+  masterpieceEbook: "https://selar.com/masterpiecebook",
+  claritySession: "https://selar.com/masterpiececlarity",
+  personalIntensive: "https://selar.com/masterpieceintensive",
 };

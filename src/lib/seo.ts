@@ -28,19 +28,40 @@ export const BOOK = {
   image: "/images/masterpiece-book.webp",
 };
 
+/** Share card for the Masterpiece page. */
+export const MASTERPIECE_OG_IMAGE = {
+  url: "/images/og-masterpiece.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Masterpiece: The Art of Finding Your Story in God's Story, a book by Jesse Dan-Yusuf. Coming 31 January 2027.",
+  type: "image/jpeg",
+};
+
 export const SAME_AS = [
   "https://www.instagram.com/jessedanyusuf",
   "https://www.tiktok.com/@jessedanyusuf",
   "https://www.youtube.com/@jessedanyusuf",
   "https://twitter.com/jessedanyusuf",
   "https://www.linkedin.com/in/jessedanyusuf",
+  "https://www.facebook.com/jessedanyusuf",
 ];
 
 /**
  * Full metadata for one page. Next replaces (rather than merges) a parent's openGraph and twitter objects,
  * so every page restates the share image and handles here instead of relying on the root layout.
  */
-export function pageMeta({ title, description, path }: { title?: string; description: string; path: string }): Metadata {
+export function pageMeta({
+  title,
+  description,
+  path,
+  image = OG_IMAGE,
+}: {
+  title?: string;
+  description: string;
+  path: string;
+  /** A page-specific 1200×630 share card; defaults to the site's. */
+  image?: typeof OG_IMAGE;
+}): Metadata {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : HOME_TITLE;
   return {
     ...(title ? { title } : { title: { absolute: HOME_TITLE } }),
@@ -53,7 +74,7 @@ export function pageMeta({ title, description, path }: { title?: string; descrip
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      images: [OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
@@ -61,7 +82,7 @@ export function pageMeta({ title, description, path }: { title?: string; descrip
       creator: TWITTER_HANDLE,
       title: fullTitle,
       description,
-      images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

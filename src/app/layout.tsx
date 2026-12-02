@@ -124,8 +124,16 @@ export default function RootLayout({
                   author: { "@id": `${siteUrl}/#jesse` },
                   datePublished: BOOK.datePublished,
                   image: `${siteUrl}${BOOK.image}`,
-                  url: `${siteUrl}/#book`,
+                  url: `${siteUrl}/masterpiece`,
                   inLanguage: "en",
+                  bookFormat: "https://schema.org/EBook",
+                  offers: {
+                    "@type": "Offer",
+                    price: 10000,
+                    priceCurrency: "NGN",
+                    availability: "https://schema.org/PreOrder",
+                    url: "https://selar.com/masterpiecebook",
+                  },
                 },
                 {
                   "@type": "WebSite",

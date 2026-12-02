@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Countdown } from "./Countdown";
@@ -74,12 +75,16 @@ export function Book({ className = "py-24 md:py-40" }: { className?: string }) {
           <Reveal delay={0.15} className="mt-10 md:mt-12">
             <Countdown to={RELEASE} label={`Masterpiece comes out on ${RELEASE_LABEL}`} />
           </Reveal>
-          <Reveal delay={0.2} className="mt-10 md:mt-12">
-            {/* The waitlist is the Masterpiece Substack for now */}
-            <a href={`${links.masterpiece}/subscribe`} target="_blank" rel="noopener noreferrer" className="pill pill-solid !h-12 !px-6 group">
-              Join the waitlist
-              <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
+          <Reveal delay={0.2} className="mt-10 md:mt-12 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            {/* The ebook preorder is on Selar; paperback and hardback follow on the Masterpiece page */}
+            <a href={links.masterpieceEbook} target="_blank" rel="noopener noreferrer" className="pill pill-solid !h-12 !px-6 group">
+              Preorder the ebook
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={1.75} aria-hidden />
             </a>
+            <Link href="/masterpiece" className="pill !h-12 !px-6 group">
+              Explore Masterpiece
+              <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
+            </Link>
           </Reveal>
         </Float>
       </div>
